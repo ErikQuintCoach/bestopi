@@ -1,0 +1,19 @@
+BESTOPI V3 – Qualitätsprüfung (26.12.2026)
+
+PASS 104 Rätsel: 52 Wochen × zwei Stufen
+PASS Verteilung: 26 Westernfälle, 26 Codes, 26 Sudokus, 26 Zahlenrätsel
+PASS 26 Sudokus unabhängig per Backtracking gelöst, alle eindeutig
+PASS 26 Zahlencodes unabhängig vollständig aufgezählt, alle eindeutig
+PASS 26 Westernfälle aus den ausgeschriebenen Hinweisen unabhängig vollständig gelöst, alle eindeutig
+PASS 26 Zahlenrätsel numerisch mit separaten Berechnungen/Enumerationen/Breiten- und Tiefensuche kontrolliert
+
+UI-TESTS
+PASS Start, beide Stufen, Optionsauswahl, Tipp, Auflösung, Notizzettel und Sudoku-Bedienung (Chromium, JS).
+PASS Kein horizontales Scrollen bei 320, 390 oder 1440 Pixeln Breite.
+PASS Javascript-Syntax der 3 Scripts und Service-Worker mit Node geprüft.
+
+GRENZEN
+Schwierigkeit ist subjektiv. Keine Langzeitprüfung realer Nutzung oder Tests auf echten iPhones.
+Der Browser-Test wurde lokal als Dokument-Inhalt ausgeführt; die Verteilung über GitHub Pages sowie Offline-Cache müssen nach dem Hochladen überprüft werden.
+Fortschritt liegt lokal je Gerät; kein serverseitiges Tracking.
+Alle Aufgaben/Lösungen sind im HTML lesbar.
