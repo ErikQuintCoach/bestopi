@@ -1,0 +1,2936 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#234a44"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <link rel="manifest" href="./manifest.webmanifest"/>
+  <link rel="apple-touch-icon" href="./icon-192.png"/>
+  <meta name="description" content="BestOpi: Jeden Montag ein neues Rätsel. Sudoku, Westernfälle, Logik und Zahlenknobeleien – für den besten Opi der Welt."/>
+  <title>BestOpi – Der Rätsel-Saloon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMyMDRiNDMiLz48cGF0aCBkPSJNMzIgOWw1LjUgMTYgMTcgMC0xMy41IDEwIDUgMTdMMzIgNDIgMTggNTJsNS0xN0w5IDI1aDE3WiIgZmlsbD0iI2VmYzQ3NyIvPjwvc3ZnPgo="/>
+  <style>
+:root {--ink:#283733;--forest:#204b43;--forestdark:#173b35;--terracotta:#a34e35;--accent:#d9a24c;--paper:#fffaf0;--cream:#f6eee0;--line:#e6dbc9;--muted:#6d766d;--font-serif:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f3e8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca7e31;outline-offset:3px}.skip-link{position:absolute;top:-100px;left:8px;z-index:20;background:#fff;padding:10px}.skip-link:focus{top:8px}a{color:inherit}.page-shell{max-width:1120px;padding:0 28px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:27px 0 25px;gap:15px}.brand{font-family:var(--font-serif);font-size:30px;font-weight:900;letter-spacing:-1.6px;text-decoration:none;color:var(--forest)}.brand-star{color:#c48a38}.brand-period{color:var(--terracotta)}.top-nav{display:flex;gap:8px}.nav-pill{border:1px solid transparent;background:transparent;color:var(--forest);padding:10px 16px;border-radius:30px;font-weight:700;font-size:14px}.nav-pill.is-current,.nav-pill:hover{background:#e5e9dd;border-color:#cfdbce}.hero{background:#e6decb;border-radius:24px;padding:40px 36px 36px;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:36px;position:relative;overflow:hidden}.hero-copy{z-index:1}.eyebrow,.section-overline{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--terracotta);text-transform:uppercase}.tiny-star{font-size:18px;margin-right:6px}.hero h1{font-family:var(--font-serif);font-size:clamp(54px,7vw,85px);letter-spacing:-3px;line-height:1.02;margin:16px 0;color:#204940}.hero h1 em{color:var(--terracotta);font-style:italic}.hero-copy p{font-size:18px;max-width:430px;margin:18px 0 26px;color:#46564d}.hero-pills{display:flex;flex-wrap:wrap;gap:8px}.hero-pills span{font-size:12px;font-weight:700;letter-spacing:.1px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.7);padding:7px 10px;border-radius:20px}.hero-art{position:relative}.hero-art svg{width:100%;display:block;box-shadow:0 12px 30px #70563b1c;border-radius:25px}.art-stamp{position:absolute;right:-12px;bottom:-13px;background:var(--forest);color:#fff4d9;font-size:9px;letter-spacing:2px;font-weight:900;padding:12px 14px;transform:rotate(-5deg);border:2px solid #fff4d9;outline:2px solid var(--forest);border-radius:3px}.art-stamp span{color:var(--accent);margin:0 6px}.welcome-strip{display:flex;gap:18px;align-items:flex-start;padding:24px 28px;margin:24px 0 42px;border:1px solid var(--line);border-radius:16px;background:#fffaf3}.welcome-icon{font-size:24px;color:var(--terracotta);line-height:1.2}.welcome-strip strong{font-family:var(--font-serif);font-size:20px}.welcome-strip p{margin:4px 0 0;color:#5f685d}.signature{color:var(--terracotta);font-family:var(--font-serif);font-style:italic;white-space:nowrap}.puzzle-panel{border:1px solid #dcc9a7;background:var(--paper);box-shadow:0 12px 45px #4f32210b;border-radius:20px;overflow:hidden;scroll-margin-top:15px}.panel-intro{background:var(--forest);color:#fff8e9;display:flex;justify-content:space-between;align-items:center;padding:29px 35px;gap:15px}.panel-intro .section-overline{color:#f3c88a}.panel-intro h2{font-family:var(--font-serif);font-size:clamp(26px,4vw,36px);line-height:1.1;margin:7px 0 7px}.date-range{font-size:14px;color:#dce7dc;margin:0}.week-seal{width:93px;height:93px;border:2px dashed #e2bf80;border-radius:50%;display:flex;flex-direction:column;justify-content:center;text-align:center;flex-shrink:0;transform:rotate(8deg)}.week-seal>span:first-child{font-family:var(--font-serif);font-size:15px;font-weight:800}.seal-small{font-size:11px;color:#e2bf80}.puzzle-inner{padding:36px;min-height:290px}.puzzle-type{display:inline-flex;align-items:center;gap:7px;color:var(--terracotta);font-weight:850;font-size:13px;letter-spacing:1.2px;text-transform:uppercase}.puzzle-title{font-family:var(--font-serif);font-size:clamp(29px,4vw,43px);line-height:1.18;color:var(--forest);margin:12px 0}.puzzle-description{font-size:19px;line-height:1.7;max-width:760px;margin:12px 0 27px}.question-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px}.option{min-height:61px;text-align:left;background:#fff;border:2px solid #e8dfd1;border-radius:11px;padding:13px 15px;display:flex;align-items:center;gap:13px;font-weight:650;color:#35443f;transition:background .12s,border .12s}.option:hover{border-color:#caaf88;background:#fff9ed}.option.selected{border-color:var(--forest);background:#eff5e9}.option .option-letter{display:flex;justify-content:center;align-items:center;border-radius:8px;background:#f4efe6;font-size:14px;width:30px;height:30px;flex-shrink:0}.option.selected .option-letter{background:var(--forest);color:#fff}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;border:2px solid transparent}.btn-primary{background:var(--forest);color:#fff}.btn-primary:hover{background:#306258}.btn-secondary{background:#fffaf3;color:var(--forest);border-color:#d6c8b3}.btn-secondary:hover{background:#f5ecdb}.btn-text{background:transparent;color:#716b60;padding:12px;border-color:transparent}.btn-text:hover{text-decoration:underline}.answer-feedback{margin-top:19px;padding:13px 16px;border-radius:10px;font-weight:650;max-width:780px;border:1px solid;line-height:1.5}.answer-feedback.good{background:#e7f1e4;color:#23503c;border-color:#b8d5b9}.answer-feedback.bad{background:#fff1e2;color:#854325;border-color:#e7c9a9}.hint-box,.solution-box{padding:18px 20px;margin-top:16px;border-radius:12px;max-width:780px;background:#f5eddb;border-left:4px solid #d2a25c;color:#4c4a3c}.solution-box{background:#ecf3eb;border-left-color:#3a7560}.hint-box strong,.solution-box strong{display:block;color:var(--forest);margin-bottom:5px}.hint-box p,.solution-box p{margin:0}.number-entry{display:flex;gap:10px;flex-wrap:wrap}.number-entry input{padding:12px 16px;border:2px solid #d9cdb8;border-radius:10px;font-size:22px;width:200px;background:#fff;color:var(--forest);font-weight:750}.sudoku-layout{display:grid;grid-template-columns:auto minmax(160px,1fr);gap:30px;align-items:start}.sudoku-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:3px solid var(--forestdark);width:min(100%,477px);aspect-ratio:1;background:#fff;box-shadow:0 6px 12px #313c3010}.sudoku-grid input{padding:0;text-align:center;width:100%;height:100%;min-width:0;min-height:0;border:0;border-right:1px solid #b2b4a7;border-bottom:1px solid #b2b4a7;border-radius:0;font-size:clamp(16px,2.4vw,24px);color:var(--forest);font-weight:700;background:white;outline-offset:-3px}.sudoku-grid input.given{background:#ecede4;color:#33403a;font-weight:900}.sudoku-grid input.user-entry{color:#b15c38}.sudoku-grid input.error{background:#fce4de;color:#9e312b}.sudoku-grid input.thick-right{border-right:3px solid var(--forestdark)}.sudoku-grid input.thick-bottom{border-bottom:3px solid var(--forestdark)}.sudoku-grid input.last-col{border-right:0}.sudoku-grid input.last-row{border-bottom:0}.sudoku-help{background:#f5efe5;border-radius:14px;padding:20px;max-width:265px}.sudoku-help strong{font-family:var(--font-serif);font-size:21px;color:var(--forest)}.sudoku-help p{font-size:14px;margin:7px 0 0;color:#62675c}.sudoku-help ul{padding-left:19px;font-size:14px;margin-bottom:0}.sudoku-actions{margin-top:19px}.puzzle-footer{padding:16px 34px;border-top:1px solid #e9deca;font-size:13px;color:#776c57;display:flex;justify-content:space-between;align-items:center;gap:10px}.mini-horseshoe{color:#b88a49;font-size:23px}.archive-section{margin:64px 0 60px;scroll-margin-top:20px}.archive-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:20px}.archive-title-row h2{font-family:var(--font-serif);font-size:clamp(28px,4vw,40px);margin:6px 0;color:var(--forest)}.archive-title-row p{margin:0;color:#6b756a}.progress-stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;width:83px;height:83px;border:2px solid #d5bd8d;border-radius:50%;transform:rotate(8deg);color:var(--terracotta);background:#fffaf3}.progress-stamp strong{font:800 30px var(--font-serif);line-height:1}.progress-stamp small{font-size:12px;font-weight:800}.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.archive-card{text-align:left;padding:17px 18px;background:#fffaf3;border:1px solid #e8dac7;border-radius:13px;display:flex;flex-direction:column;gap:5px;min-height:114px}.archive-card:hover{border-color:#ad926d;box-shadow:0 5px 15px #38331f0c}.archive-card.active{border:2px solid var(--forest)}.archive-card small{color:#7b7869;font-size:12px;font-weight:650}.archive-card strong{color:var(--forest);font-family:var(--font-serif);font-size:17px;line-height:1.2}.archive-card em{font-size:12px;color:#61806b;font-weight:800;font-style:normal}.empty-archive{grid-column:1/-1;background:#fffaf3;border:1px dashed #d1b894;border-radius:13px;padding:24px;color:#657168}footer{border-top:1px solid #e0d6c4;padding:28px 0 40px;color:#73766b;font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}footer>span{font:800 23px var(--font-serif);color:var(--forest)}footer p{margin:0}footer small{width:100%;font-size:12px}.celebrate{font-size:20px}.top-note{color:#7a7569;font-size:14px;margin:0 0 10px}.completed-stamp{display:inline-block;background:#e5f1e0;border:1px solid #b2cda9;color:#305b41;font-size:13px;font-weight:800;padding:7px 10px;border-radius:6px;margin:4px 0 10px}
+@media (max-width:800px){.hero{grid-template-columns:1fr;padding:30px;gap:24px}.hero-copy p{max-width:650px}.hero-art{max-width:650px}.sudoku-layout{grid-template-columns:1fr}.sudoku-help{max-width:500px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body{font-size:16px}.page-shell{padding:0 15px}.topbar{padding:17px 0;align-items:center}.brand{font-size:26px}.nav-pill{padding:8px 10px;font-size:12px}.hero{padding:25px 22px 22px;border-radius:16px}.hero h1{font-size:56px}.hero-copy p{font-size:16px}.hero-art svg{border-radius:12px}.art-stamp{font-size:7px;padding:8px;right:-4px;bottom:-9px}.welcome-strip{padding:18px;margin:17px 0 28px}.welcome-strip strong{font-size:19px}.panel-intro{padding:21px 20px}.week-seal{width:73px;height:73px}.week-seal>span:first-child{font-size:12px}.puzzle-inner{padding:25px 17px}.puzzle-title{font-size:30px}.puzzle-description{font-size:17px}.question-options{grid-template-columns:1fr}.option{min-height:55px}.sudoku-grid{width:100%}.sudoku-grid input{font-size:clamp(15px,4.7vw,22px)}.sudoku-help{display:none}.puzzle-footer{padding:14px 18px}.archive-section{margin:45px 0}.archive-grid{grid-template-columns:1fr}.archive-card{min-height:93px}.archive-title-row h2{font-size:29px}.btn{font-size:14px;padding:12px 14px}footer{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* BestOpi v2: Zwei Schwierigkeitsgrade, neue knifflige Rätselarten */
+.difficulty-wrap{padding:25px 35px 5px;background:#fff9ed;border-bottom:1px solid #eddfc9}
+.difficulty-caption{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7a6850;margin:0 0 11px}
+.difficulty-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px}
+.difficulty-btn{background:#fff;border:2px solid #e3d7c6;border-radius:12px;padding:13px 15px;text-align:left;color:#3b4b42;font-size:18px;font-weight:850;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.difficulty-btn>span{display:inline-flex;align-items:center;justify-content:center;color:#aa6c30;background:#faecdc;border-radius:9px;width:33px;height:33px}
+.difficulty-btn small{display:block;width:100%;margin-left:43px;color:#737b70;font-size:12px;font-weight:650;margin-top:-12px}
+.difficulty-btn.active{background:#e5efdf;border-color:#376857;box-shadow:0 3px 12px #294b3014}
+.difficulty-btn:hover{border-color:#376857}
+.clue-paper{max-width:770px;background:#f8efdf;border:1px solid #e9d8bd;border-radius:13px;padding:23px 25px;margin-bottom:20px}
+.clue-head{font-size:12px;font-weight:900;color:#a15b32;letter-spacing:1.9px;padding-bottom:12px;border-bottom:1px solid #dfcfb9}
+.clue-list{padding-left:22px;margin:12px 0 0;line-height:1.75;font-size:17px}
+.clue-list li{padding-left:5px;margin-bottom:9px}
+.clue-list li::marker{font-weight:850;color:#a96338}
+.question-label{font-size:17px;font-weight:800;margin:20px 0 12px;color:#31493d}
+.table-scroll{overflow-x:auto;max-width:100%;margin-top:13px}
+.code-table{border-collapse:collapse;min-width:380px;width:100%;background:#fffaf0;color:#3e493e;font-size:17px}
+.code-table th,.code-table td{text-align:center;border-bottom:1px solid #e5d7bd;padding:9px 12px}
+.code-table thead th{background:#e8dfcb;color:#3a5045;font-size:13px;font-weight:800}
+.code-table tbody tr:nth-child(even){background:#f8f2e7}
+.code-table .digits{font-size:23px;font-weight:900;letter-spacing:3px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.table-note{font-size:14px;color:#737362;margin:12px 0 0}
+.number-entry{display:flex;align-items:flex-start;flex-direction:column;gap:8px;max-width:700px}
+.number-entry label{font-weight:800;color:#425b4b}
+.entry-row{display:flex;gap:10px;flex-wrap:wrap}
+.entry-row input{width:205px}
+.solution-sudoku{display:grid;grid-template-columns:repeat(9,1fr);max-width:330px;margin:12px 0 18px;border:3px solid #2e5144;background:#fff}
+.solution-sudoku span{aspect-ratio:1;display:grid;place-items:center;border-bottom:1px solid #b2bfaf;border-right:1px solid #b2bfaf;font-size:17px;font-weight:750}
+.solution-sudoku span.border-right{border-right:3px solid #2e5144}
+.solution-sudoku span.border-bottom{border-bottom:3px solid #2e5144}
+@media (max-width:560px){
+ .difficulty-wrap{padding:19px 16px 5px}
+ .difficulty-btn{font-size:15px;padding:11px 8px;gap:5px;align-content:start}
+ .difficulty-btn>span{width:26px;height:26px;font-size:14px}
+ .difficulty-btn small{margin-left:0;margin-top:0;font-size:11px}
+ .clue-paper{padding:17px 15px}
+ .clue-list{font-size:15.5px}
+ .code-table{font-size:15px}
+ .code-table .digits{font-size:18px;letter-spacing:2px}
+ .code-table th,.code-table td{padding:8px}
+ .entry-row{width:100%}.entry-row input{width:min(100%,210px)}
+}
+
+
+/* BestOpi v3: klarer Einstieg, großer Touchbereich, Notizen und Druck */
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#204b43;color:white;text-decoration:none;padding:15px 20px;border-radius:12px;margin-top:22px;font-size:18px;font-weight:850;min-height:56px;box-shadow:0 6px 12px #204b4324}
+.hero-cta:hover{background:#356e60}.hero-cta:focus-visible{outline:3px solid #ca7e31;outline-offset:4px}
+.notes-panel{max-width:780px;background:#f8f2e7;border:1px solid #e6d7bf;border-radius:13px;margin-top:22px;padding:12px 16px}
+.notes-panel summary,.phone-help summary{cursor:pointer;color:var(--forest);font-weight:850;font-size:17px;padding:8px 0}
+.notes-panel label{display:block;color:#525c54;margin:8px 0 7px;font-size:14px}
+.notes-panel textarea{width:100%;padding:12px 14px;min-height:105px;background:white;border:2px solid #c8caba;border-radius:9px;color:var(--ink);font:17px/1.5 system-ui,sans-serif;resize:vertical}
+.notes-panel small{display:block;color:#69756b;margin:7px 0}
+.help-section{margin:40px 0 58px;background:#fffaf0;border:1px solid #e3d7c6;border-radius:18px;padding:26px 30px}
+.help-section h2{font:800 30px/1.1 Georgia,serif;color:var(--forest);margin:0 0 15px}
+.help-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.help-points p{margin:0;line-height:1.55}.help-points strong{font-family:Georgia,serif;color:var(--terracotta);font-size:23px}
+.phone-help{border-top:1px solid #e6d8c6;margin-top:23px;padding-top:10px}
+.phone-help p{margin:8px 0 12px}.help-privacy{font-size:14px;color:#687469;margin:16px 0 0}
+@media (max-width:800px){.help-points{grid-template-columns:1fr}}
+@media (max-width:560px){
+ .hero-cta{display:flex;width:100%;font-size:17px}
+ .help-section{margin-top:32px;padding:22px 18px}
+ .help-section h2{font-size:27px}
+ .puzzle-description{font-size:18px}
+ .difficulty-btn{min-height:62px}
+ .sudoku-grid input{font-size:clamp(16px,5vw,25px)}
+ .btn{min-height:48px}
+ .hero-art{max-width:430px}
+}
+@media print{
+ @page{size:A4 portrait;margin:13mm}
+ html,body{background:white!important;color:black!important;font-size:15px}
+ .page-shell{padding:0;max-width:none}
+ .topbar,.hero,.welcome-strip,.difficulty-wrap,.archive-section,.help-section,footer,.puzzle-footer,.actions,.notes-panel,.answer-feedback,.hint-box,.solution-box,.week-seal{display:none!important}
+ .puzzle-panel{border:0;box-shadow:none;border-radius:0}
+ .panel-intro{background:white!important;color:black;padding:0 0 12px}
+ .panel-intro .section-overline{color:#333!important}
+ .panel-intro h2{color:black!important;font-size:23px}
+ .date-range{color:#555!important}
+ .puzzle-inner{padding:0;min-height:0}
+ .puzzle-title{color:black;font-size:25px;margin:6px 0}
+ .puzzle-description{font-size:16px;line-height:1.5;margin:8px 0 16px}
+ .puzzle-type{color:#333}
+ .clue-paper{background:white;border:1px solid #777;padding:14px;margin:8px 0}
+ .clue-list{font-size:15px}
+ .code-table{font-size:15px}
+ .sudoku-layout{display:block}
+ .sudoku-help{display:none}
+ .sudoku-grid{width:155mm;max-width:100%;box-shadow:none}
+ .sudoku-grid input{font-size:19px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .question-options{display:block}
+ .question-options .option{display:inline-flex;border:1px solid #555;min-height:auto;padding:5px 12px;margin:5px}
+ .number-entry{display:none}
+ .entry-row{display:none}
+ .clue-paper,.code-table,.sudoku-grid{break-inside:avoid}
+}
+</style>
+  
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#raetsel">Zum Rätsel springen</a>
+  <div class="page-shell">
+    <header class="topbar" aria-label="Seitenkopf">
+      <a class="brand" href="./" aria-label="BestOpi Startseite"><span class="brand-star" aria-hidden="true">✶</span> BestOpi<span class="brand-period">.</span></a>
+      <nav class="top-nav" aria-label="Navigation">
+        <button type="button" class="nav-pill is-current" id="this-week-nav">Diese Woche</button>
+        <button type="button" class="nav-pill" id="archive-nav">Rätsel-Archiv</button>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-star">✦</span> Eine kleine Überraschung nur für dich</div>
+        <h1 id="hero-title">Howdy, <em>Opi!</em></h1>
+        <p>Der Rätsel-Saloon hat geöffnet. Jeden Montag warten zwei neue Rätsel: eines zum Warmwerden und eine echte Meisterprüfung. Western-Fälle, Geheimcodes, Sudokus und Zahlenknobeleien – ohne Anmeldung.</p>
+        <div class="hero-pills"><span>🤠 Western</span><span>🔐 Codes</span><span>▦ Sudoku</span><span>123 Zahlen</span></div>
+<a class="hero-cta" href="#raetsel">⭐ Jetzt das Rätsel lösen <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 510 300" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8b47d"/><stop offset="1" stop-color="#f5ddaf"/></linearGradient></defs>
+          <rect x="0" y="0" width="510" height="300" rx="25" fill="url(#sky)"/>
+          <circle cx="354" cy="112" r="64" fill="#ffecc2" opacity=".88"/>
+          <path d="M0 204 L65 159 L110 177 L187 118 L238 155 L300 123 L377 192 L449 149 L510 191 L510 300 L0 300Z" fill="#bd8d71"/>
+          <path d="M0 231 Q92 185 183 228 Q300 192 402 222 Q455 203 510 210 L510 300H0Z" fill="#a96f58"/>
+          <path d="M0 249 Q126 232 234 260 Q373 231 510 249 V300 H0 Z" fill="#31564c"/>
+          <path d="M100 260 V197 Q99 174 117 174 Q135 174 135 197 V231 Q135 238 143 238 Q152 238 152 225 V210" stroke="#204b3c" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <path d="M100 224 Q83 224 83 207 V200" stroke="#204b3c" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <path d="M420 277 V216 Q420 203 430 203 Q440 203 440 216 V254 M420 234 Q409 235 409 226" stroke="#204b3c" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M260 263 L260 198 L282 198 L282 263Z" fill="#483f39"/><path d="M247 200 L293 200 L270 185 Z" fill="#483f39"/>
+          <path d="M268 184 V150 M246 170 L290 170 M253 155 L281 185 M281 155 L253 185" stroke="#483f39" stroke-width="5" stroke-linecap="round"/>
+          <path d="M0 284 Q100 268 194 292 M300 291 Q400 267 510 280" stroke="#d7b484" stroke-width="7" fill="none" opacity=".8"/>
+          <text x="33" y="46" fill="#714532" font-size="14" font-family="Georgia" letter-spacing="3">THE RIDDLE SALOON</text>
+          <g fill="#fdf5db" opacity=".8"><path d="M45 77 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/><circle cx="483" cy="62" r="3"/></g>
+        </svg>
+        <div class="art-stamp">WILD WEST <span>✷</span> KNOBELCLUB</div>
+      </div>
+    </section>
+
+    <main>
+      <section class="welcome-strip" aria-label="Gruß an Opi">
+        <span class="welcome-icon" aria-hidden="true">♥</span>
+        <div><strong>Für den besten Opi der Welt.</strong><p>Du magst harte Nüsse? Dann gibt es hier jede Woche gleich zwei davon. Viel Spaß beim Grübeln, Kombinieren und Tüfteln! <span class="signature">Dein Enkel</span></p></div>
+      </section>
+
+      <section id="raetsel" aria-labelledby="puzzle-heading" class="puzzle-panel" tabindex="-1">
+        <div class="panel-intro">
+          <div class="panel-intro-copy"><div class="section-overline">DEINE WÖCHENTLICHE MISSION</div><h2 id="puzzle-heading">Das Rätsel der Woche</h2><p id="week-range" class="date-range">21. bis 27. Dezember 2026</p></div>
+          <div class="week-seal"><span id="week-label">WOCHE 01</span><span class="seal-small">von 52</span></div>
+        </div>
+        <div class="difficulty-wrap"><p class="difficulty-caption">Wähle deine Herausforderung</p><div class="difficulty-switch" role="group" aria-label="Schwierigkeitsgrad"><button type="button" class="difficulty-btn active" data-level="knobler" aria-pressed="true"><span>✦</span> Knobler <small>Anspruchsvoll</small></button><button type="button" class="difficulty-btn" data-level="meister" aria-pressed="false"><span>★</span> Meisterklasse <small>Für echte Rätselprofis</small></button></div></div><div class="puzzle-inner" id="puzzle-content" aria-live="polite"></div>
+        <div class="puzzle-footer"><span id="next-week-text">Jeden Montag gibt's zwei neue Rätsel.</span><span class="mini-horseshoe" aria-hidden="true">✷</span></div>
+      </section>
+
+      <section id="archive" class="archive-section" aria-labelledby="archive-title">
+        <div class="archive-title-row"><div><div class="section-overline">DEINE SAMMLUNG</div><h2 id="archive-title">Der Rätsel-Fundus</h2><p>Beide Schwierigkeitsstufen bleiben für alle vergangenen Wochen verfügbar.</p></div><div class="progress-stamp"><strong id="solved-count">0</strong><small id="progress-total">von 2 freigeschaltet</small></div></div>
+        <div id="archive-list" class="archive-grid" aria-live="polite"></div>
+</section>
+<section class="help-section" aria-labelledby="help-title">
+ <h2 id="help-title">So funktioniert BestOpi</h2>
+ <div class="help-points"><p><strong>1.</strong> Jeden Montag gibt es zwei neue Rätsel.</p>
+ <p><strong>2.</strong> Wähle Knobler oder Meisterklasse. Mit dem Tipp kommst du weiter, wenn es knifflig wird.</p>
+ <p><strong>3.</strong> Gelöste Aufgaben bleiben im Rätsel-Fundus verfügbar.</p></div>
+ <details class="phone-help"><summary>BestOpi auf den Handy-Startbildschirm legen</summary>
+ <p><strong>iPhone:</strong> In Safari die Seite öffnen, auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.</p>
+ <p><strong>Android:</strong> Im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen.</p>
+ </details>
+ <p class="help-privacy">Keine Anmeldung. Keine Werbung. Dein Fortschritt und deine Notizen bleiben auf diesem Gerät. Bei einem Gerätewechsel oder beim Löschen der Browserdaten können sie verloren gehen.</p>
+</section>
+</main>
+<footer><span>✶ BestOpi</span><p>Mit Liebe gemacht. Keine Werbung, keine Anmeldung, keine Kosten.</p><small>Die gelösten Rätsel werden nur auf diesem Gerät gespeichert.</small></footer>
+  </div>
+<script>
+/* 52 Wochen mit je zwei rechnerisch geprüften Rätseln. Erstellt mit verify_and_build.py */
+window.BESTOPI_PUZZLES = [
+  {
+    "week": 1,
+    "knobler": {
+      "type": "western",
+      "title": "Der Fall in der Bank",
+      "question": "Nach einem turbulenten Nachmittag in der Bank muss der Sheriff mehrere Gegenstände richtig zuordnen. Personen: Ben, Clara, Doc. Orte: Saloon, Bahnhof, Stall. Gegenstände: Goldkarte, Silberbeutel, Landkarte. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Silberbeutel“?",
+      "clues": [
+        "Doc wurde nicht bei „Stall“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Wer „Landkarte“ trug, wurde bei „Bahnhof“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Ben hatte „Landkarte“ bei sich."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Bahnhof, Landkarte; Clara: Stall, Goldkarte; Doc: Saloon, Silberbeutel.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der Fall in der Bank – Meisterfall",
+      "question": "Nach einem turbulenten Nachmittag in der Bank muss der Sheriff mehrere Gegenstände richtig zuordnen. Personen: Ben, Clara, Doc, Molly. Orte: Saloon, Bahnhof, Stall, Bank. Gegenstände: Goldkarte, Silberbeutel, Landkarte, Kompass. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Silberbeutel“?",
+      "clues": [
+        "Ben wurde bei „Saloon“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Clara wurde bei „Bank“ gesehen.",
+        "Wer „Landkarte“ trug, wurde bei „Bank“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Bank“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Bahnhof“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Doc wurde bei „Bahnhof“ gesehen."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc",
+        "Molly"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Saloon, Goldkarte; Clara: Bank, Landkarte; Doc: Bahnhof, Silberbeutel; Molly: Stall, Kompass.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 4
+      }
+    }
+  },
+  {
+    "week": 2,
+    "knobler": {
+      "type": "code",
+      "title": "Der Tresor in Deadwood",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "645",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "124",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "523",
+          "right": 0,
+          "wrong": 1
+        }
+      ],
+      "answer": "756",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 756 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Der Tresor in Deadwood – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "8524",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "6340",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "4150",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "2146",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "4506",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "1308",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 1308 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 3,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 1",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "050073206007682000000000071000400000002091038000036500426907010000300002030000750",
+      "solution": "954173286317682945268549371683425197542791638179836524426957813795318462831264759",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 1 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "006709000079500080200000000004800001905200060000005032000001200700900043500300100",
+      "solution": "846719325179523684253486917324867591915234768687195432438671259761952843592348176",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 45
+      }
+    }
+  },
+  {
+    "week": 4,
+    "knobler": {
+      "type": "zahl",
+      "title": "Die Brücke bei Nacht",
+      "question": "4 Reisende müssen eine Brücke überqueren. Ihre jeweiligen Zeiten sind 1, 2, 7, 10 Minuten. Maximal zwei dürfen zugleich hinüber, eine Laterne muss bei jeder Überquerung mitkommen und ihr Tempo richtet sich nach dem Langsameren. Wie viele Minuten brauchen alle zusammen mindestens?",
+      "answer": "17",
+      "hint": "Eine schnelle Person kann die Laterne zurückbringen. Probiere verschiedene Reihenfolgen.",
+      "explanation": "Optimale Überquerungen in Minuten: 1 & 2 (2 Min.); 1 (1 Min.); 7 & 10 (10 Min.); 2 (2 Min.); 1 & 2 (2 Min.). Zusammen 17 Minuten; ein vollständiger Zustandsvergleich bestätigt das Minimum.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Die Brücke bei Nacht – Meisterklasse",
+      "question": "5 Reisende müssen eine Brücke überqueren. Ihre jeweiligen Zeiten sind 1, 3, 7, 11, 15 Minuten. Maximal zwei dürfen zugleich hinüber, eine Laterne muss bei jeder Überquerung mitkommen und ihr Tempo richtet sich nach dem Langsameren. Wie viele Minuten brauchen alle zusammen mindestens?",
+      "answer": "33",
+      "hint": "Eine schnelle Person kann die Laterne zurückbringen. Probiere verschiedene Reihenfolgen.",
+      "explanation": "Optimale Überquerungen in Minuten: 1 & 3 (3 Min.); 1 (1 Min.); 1 & 7 (7 Min.); 1 (1 Min.); 11 & 15 (15 Min.); 3 (3 Min.); 1 & 3 (3 Min.). Zusammen 33 Minuten; ein vollständiger Zustandsvergleich bestätigt das Minimum.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 5,
+    "knobler": {
+      "type": "western",
+      "title": "Der letzte Ritt nach Silver Creek",
+      "question": "Bei der Ankunft der Postkutsche sind die Besitztümer der Reisenden durcheinandergeraten. Personen: Ada, Billy, Cole. Orte: Saloon, Bahnhof, Stall. Gegenstände: Goldkarte, Silberbeutel, Landkarte. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Silberbeutel“?",
+      "clues": [
+        "Ada hatte „Goldkarte“ nicht bei sich.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Cole wurde bei „Bahnhof“ gesehen."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Saloon, Landkarte; Billy: Stall, Goldkarte; Cole: Bahnhof, Silberbeutel.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der letzte Ritt nach Silver Creek – Meisterfall",
+      "question": "Bei der Ankunft der Postkutsche sind die Besitztümer der Reisenden durcheinandergeraten. Personen: Ada, Billy, Cole, June. Orte: Saloon, Bahnhof, Stall, Bank. Gegenstände: Goldkarte, Silberbeutel, Landkarte, Kompass. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Landkarte“?",
+      "clues": [
+        "Billy hatte „Silberbeutel“ bei sich.",
+        "Wer „Kompass“ trug, wurde bei „Saloon“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Bahnhof“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Cole wurde nicht bei „Bank“ gesehen.",
+        "June hatte „Goldkarte“ bei sich."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole",
+        "June"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Bank, Landkarte; Billy: Bahnhof, Silberbeutel; Cole: Saloon, Kompass; June: Stall, Goldkarte.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 5
+      }
+    }
+  },
+  {
+    "week": 6,
+    "knobler": {
+      "type": "code",
+      "title": "Das Telegramm des Sheriffs",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "472",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "471",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "763",
+          "right": 1,
+          "wrong": 1
+        }
+      ],
+      "answer": "362",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 362 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das Telegramm des Sheriffs – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "4602",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "5317",
+          "right": 0,
+          "wrong": 3
+        },
+        {
+          "code": "2738",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "7085",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "1843",
+          "right": 2,
+          "wrong": 0
+        }
+      ],
+      "answer": "1763",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 1763 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 7,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 2",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "400070826003080154002004000000400091000050360009037008597003000040700000000100905",
+      "solution": "415379826973286154682514739736428591824951367159637248597863412241795683368142975",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 2 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "010370856080040003000600000001000004062400010000703000003800700179000400000000530",
+      "solution": "914372856685941273327658149731526984562489317498713625253864791179235468846197532",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 46
+      }
+    }
+  },
+  {
+    "week": 8,
+    "knobler": {
+      "type": "zahl",
+      "title": "Die Goldsäcke",
+      "question": "Zwei Säcke enthalten zusammen 46 Nuggets. Im zweiten stecken 8 Nuggets mehr als im ersten. Wie viele Nuggets liegen im zweiten Sack?",
+      "answer": "27",
+      "hint": "Nimm dem zweiten Sack gedanklich zuerst den Vorsprung von 8 ab.",
+      "explanation": "46 − 8 = 38; jeder Sack enthält zunächst 19. Der zweite hat 19 + 8 = 27.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Drei Händler – Meisterklasse",
+      "question": "Drei Händler A, B und C besitzen insgesamt 65 Nuggets. B hat 9 mehr als A. C besitzt genau 5 weniger als A und B zusammen. Wie viele Nuggets besitzt C?",
+      "answer": "30",
+      "hint": "Schreibe B = A + 9 und C = A + B − 5.",
+      "explanation": "Mit B=A+9 und C=2A+4 ergibt die Gesamtsumme 4A+13=65. Also A=13, B=22 und C=30.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 9,
+    "knobler": {
+      "type": "western",
+      "title": "Das Geheimnis der alten Mine",
+      "question": "Der Minenvorsteher versucht herauszufinden, wer welche Unterlagen mitgenommen hat. Personen: Eliza, Finn, Gus. Orte: Brücke, Ranch, Poststation. Gegenstände: Goldkarte, Silberbeutel, Landkarte. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Silberbeutel“?",
+      "clues": [
+        "Finn hatte „Goldkarte“ nicht bei sich.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Brücke“ gesehen.",
+        "Gus wurde bei „Brücke“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Poststation“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Ranch, Goldkarte; Finn: Poststation, Silberbeutel; Gus: Brücke, Landkarte.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Das Geheimnis der alten Mine – Meisterfall",
+      "question": "Der Minenvorsteher versucht herauszufinden, wer welche Unterlagen mitgenommen hat. Personen: Eliza, Finn, Gus, Nora. Orte: Brücke, Ranch, Poststation, Mühle. Gegenstände: Goldkarte, Silberbeutel, Landkarte, Kompass. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Goldkarte“?",
+      "clues": [
+        "Wer „Landkarte“ trug, wurde bei „Ranch“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Mühle“ gesehen.",
+        "Nora hatte „Silberbeutel“ bei sich.",
+        "Finn hatte „Landkarte“ bei sich.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Mühle“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Gus wurde nicht bei „Mühle“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus",
+        "Nora"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Mühle, Kompass; Finn: Ranch, Landkarte; Gus: Brücke, Goldkarte; Nora: Poststation, Silberbeutel.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 5
+      }
+    }
+  },
+  {
+    "week": 10,
+    "knobler": {
+      "type": "code",
+      "title": "Die Postkutschen-Kombination",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "734",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "173",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "372",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "471",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 471 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Die Postkutschen-Kombination – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "0846",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "1732",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "5238",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "7538",
+          "right": 2,
+          "wrong": 1
+        },
+        {
+          "code": "8476",
+          "right": 0,
+          "wrong": 1
+        }
+      ],
+      "answer": "7035",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 7035 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 11,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 3",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "000000701300200000406700089900056817107000060630800000000005900798002000010900604",
+      "solution": "829564731371298546456713289942356817187429365635871492264135978798642153513987624",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 3 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "400208060000000100906040020730000008000400201005000300300809470600000080008004003",
+      "solution": "413258769582697134976341825734512698869473251125986347351829476647135982298764513",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 35
+      }
+    }
+  },
+  {
+    "week": 12,
+    "knobler": {
+      "type": "zahl",
+      "title": "Der Zahlencode der Bank",
+      "question": "Gesucht ist eine ganze Zahl zwischen 1 und 28. Bei Division durch 4 bleibt Rest 3, 7 bleibt Rest 2. Welche Zahl ist gesucht?",
+      "answer": "23",
+      "hint": "Liste zuerst die Zahlen auf, die den ersten Rest erfüllen, und teste dann die übrigen Bedingungen.",
+      "explanation": "23 ergibt die Reste 23 mod 4 = 3, 23 mod 7 = 2. Innerhalb von 1 bis 28 ist die Zahl eindeutig.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Der Zahlencode der Bank – Meisterklasse",
+      "question": "Gesucht ist eine ganze Zahl zwischen 1 und 252. Bei Division durch 4 bleibt Rest 1, 7 bleibt Rest 4, 9 bleibt Rest 2. Welche Zahl ist gesucht?",
+      "answer": "137",
+      "hint": "Liste zuerst die Zahlen auf, die den ersten Rest erfüllen, und teste dann die übrigen Bedingungen.",
+      "explanation": "137 ergibt die Reste 137 mod 4 = 1, 137 mod 7 = 4, 137 mod 9 = 2. Innerhalb von 1 bis 252 ist die Zahl eindeutig.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 13,
+    "knobler": {
+      "type": "western",
+      "title": "Die Nacht im Saloon",
+      "question": "Nach einem langen Pokerabend herrscht Verwirrung über mehrere mitgenommene Gegenstände. Personen: Annie, Buck, Cody. Orte: Brücke, Ranch, Poststation. Gegenstände: Siegel, Notizbuch, Schlüssel. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Siegel“?",
+      "clues": [
+        "Wer „Schlüssel“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Schlüssel“ trug, wurde nicht bei „Brücke“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Annie wurde bei „Poststation“ gesehen.",
+        "Cody wurde nicht bei „Ranch“ gesehen."
+      ],
+      "options": [
+        "Annie",
+        "Buck",
+        "Cody"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Annie: Poststation, Siegel; Buck: Ranch, Schlüssel; Cody: Brücke, Notizbuch.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Die Nacht im Saloon – Meisterfall",
+      "question": "Nach einem langen Pokerabend herrscht Verwirrung über mehrere mitgenommene Gegenstände. Personen: Annie, Buck, Cody, Mae. Orte: Brücke, Ranch, Poststation, Mühle. Gegenstände: Siegel, Notizbuch, Schlüssel, Uhr. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Notizbuch“?",
+      "clues": [
+        "Wer „Uhr“ trug, wurde nicht bei „Brücke“ gesehen.",
+        "Mae wurde nicht bei „Mühle“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Brücke“ gesehen.",
+        "Cody wurde bei „Poststation“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Annie wurde bei „Ranch“ gesehen.",
+        "Wer „Schlüssel“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Mühle“ gesehen.",
+        "Wer „Schlüssel“ trug, wurde nicht bei „Brücke“ gesehen."
+      ],
+      "options": [
+        "Annie",
+        "Buck",
+        "Cody",
+        "Mae"
+      ],
+      "answer": 3,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Annie: Ranch, Siegel; Buck: Mühle, Schlüssel; Cody: Poststation, Uhr; Mae: Brücke, Notizbuch.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 9,
+        "negative_clues": 7
+      }
+    }
+  },
+  {
+    "week": 14,
+    "knobler": {
+      "type": "code",
+      "title": "Das Zahlenschloss der Mine",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "254",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "152",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "237",
+          "right": 1,
+          "wrong": 1
+        }
+      ],
+      "answer": "734",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 734 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das Zahlenschloss der Mine – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "3142",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "5068",
+          "right": 0,
+          "wrong": 3
+        },
+        {
+          "code": "4670",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "8160",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "1852",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "6520",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 6520 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 15,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 4",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "000059000080000000530810240018000005000198002720003000391780600600900820070000010",
+      "solution": "264359178187624593539817246918276435453198762726543981391782654645931827872465319",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 4 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "003602001200070000000300090000100000760000039008009160405900000020000083309026000",
+      "solution": "853692471296471358174358692932167845761845239548239167415983726627514983389726514",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 41
+      }
+    }
+  },
+  {
+    "week": 16,
+    "knobler": {
+      "type": "zahl",
+      "title": "Der Münzbeutel",
+      "question": "Wie viele verschiedene Möglichkeiten gibt es, genau 40 Cent mit Münzen zu 5, 10, 20 Cent zusammenzustellen? Von jeder Sorte gibt es beliebig viele; die Reihenfolge zählt nicht.",
+      "answer": "9",
+      "hint": "Zähle systematisch nach der Anzahl der größten Münzen und dann nach den kleineren Sorten.",
+      "explanation": "Man fixiert zuerst die Anzahl der 20-Cent-Münzen und zählt für jeden verbleibenden Betrag die möglichen Kombinationen der kleineren Sorten. So ergeben sich exakt 9 verschiedene Lösungen.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Der Münzbeutel – Meisterklasse",
+      "question": "Wie viele verschiedene Möglichkeiten gibt es, genau 50 Cent mit Münzen zu 2, 5, 10, 20 Cent zusammenzustellen? Von jeder Sorte gibt es beliebig viele; die Reihenfolge zählt nicht.",
+      "answer": "34",
+      "hint": "Zähle systematisch nach der Anzahl der größten Münzen und dann nach den kleineren Sorten.",
+      "explanation": "Man fixiert zuerst die Anzahl der 20-Cent-Münzen und zählt für jeden verbleibenden Betrag die möglichen Kombinationen der kleineren Sorten. So ergeben sich exakt 34 verschiedene Lösungen.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 17,
+    "knobler": {
+      "type": "western",
+      "title": "Staub über Red Rock",
+      "question": "In Red Rock sucht der Sheriff die richtige Spur zwischen verschiedenen Zeugen. Personen: Rosa, Sam, Tex. Orte: Mine, Schmiede, Hotel. Gegenstände: Siegel, Notizbuch, Schlüssel. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Schlüssel“?",
+      "clues": [
+        "Rosa hatte „Notizbuch“ nicht bei sich.",
+        "Wer „Siegel“ trug, wurde nicht bei „Mine“ gesehen.",
+        "Tex wurde bei „Mine“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Hotel“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Mine“ gesehen."
+      ],
+      "options": [
+        "Rosa",
+        "Sam",
+        "Tex"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Rosa: Schmiede, Siegel; Sam: Hotel, Notizbuch; Tex: Mine, Schlüssel.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Staub über Red Rock – Meisterfall",
+      "question": "In Red Rock sucht der Sheriff die richtige Spur zwischen verschiedenen Zeugen. Personen: Rosa, Sam, Tex, Will. Orte: Mine, Schmiede, Hotel, Kiosk. Gegenstände: Siegel, Notizbuch, Schlüssel, Uhr. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Siegel“?",
+      "clues": [
+        "Will wurde bei „Mine“ gesehen.",
+        "Wer „Uhr“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Wer „Uhr“ trug, wurde nicht bei „Schmiede“ gesehen.",
+        "Wer „Uhr“ trug, wurde nicht bei „Hotel“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Tex wurde nicht bei „Hotel“ gesehen.",
+        "Sam wurde bei „Schmiede“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Schmiede“ gesehen."
+      ],
+      "options": [
+        "Rosa",
+        "Sam",
+        "Tex",
+        "Will"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Rosa: Hotel, Notizbuch; Sam: Schmiede, Siegel; Tex: Kiosk, Schlüssel; Will: Mine, Uhr.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 9,
+        "negative_clues": 7
+      }
+    }
+  },
+  {
+    "week": 18,
+    "knobler": {
+      "type": "code",
+      "title": "Der Code am Bahnhof",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "157",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "637",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "362",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "512",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 512 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Der Code am Bahnhof – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "1865",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "7403",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "4206",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "5603",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "5408",
+          "right": 2,
+          "wrong": 0
+        }
+      ],
+      "answer": "2708",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 2708 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 19,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 5",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "600500000009700200000000017138000950407095083000308006000003560010000820000982001",
+      "solution": "671524398389761245254839617138647952467295183925318476892173564713456829546982731",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 5 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "600000270007500001010027690500703000000000060090000137000001940000300002701000003",
+      "solution": "659138274247569381318427695586713429173942568492856137835271946964385712721694853",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 27
+      }
+    }
+  },
+  {
+    "week": 20,
+    "knobler": {
+      "type": "zahl",
+      "title": "Würfel im Saloon",
+      "question": "2 unterscheidbare sechsseitige Würfel werden geworfen. Wie viele geordnete Würfelergebnisse ergeben zusammen genau 7?",
+      "answer": "6",
+      "hint": "Zähle zuerst die möglichen Ergebnisse für den ersten Würfel, dann die übrigen.",
+      "explanation": "Von allen 36 geordneten Ergebnissen haben genau 6 die Summe 7.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Würfel im Saloon – Meisterklasse",
+      "question": "3 unterscheidbare sechsseitige Würfel werden geworfen. Wie viele geordnete Würfelergebnisse ergeben zusammen genau 10?",
+      "answer": "27",
+      "hint": "Zähle zuerst die möglichen Ergebnisse für den ersten Würfel, dann die übrigen.",
+      "explanation": "Von allen 216 geordneten Ergebnissen haben genau 27 die Summe 10.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 21,
+    "knobler": {
+      "type": "western",
+      "title": "Der Bahnhof von Coyote Flats",
+      "question": "Nach einer Verspätung sind die Gepäckstücke am Bahnhof falsch zugeordnet. Personen: Ben, Clara, Doc. Orte: Mine, Schmiede, Hotel. Gegenstände: Siegel, Notizbuch, Schlüssel. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Notizbuch“?",
+      "clues": [
+        "Wer „Schlüssel“ trug, wurde bei „Hotel“ gesehen.",
+        "Wer „Schlüssel“ trug, wurde nicht bei „Mine“ gesehen.",
+        "Doc wurde nicht bei „Mine“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Mine“ gesehen.",
+        "Ben wurde bei „Schmiede“ gesehen."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Schmiede, Notizbuch; Clara: Mine, Siegel; Doc: Hotel, Schlüssel.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der Bahnhof von Coyote Flats – Meisterfall",
+      "question": "Nach einer Verspätung sind die Gepäckstücke am Bahnhof falsch zugeordnet. Personen: Ben, Clara, Doc, Molly. Orte: Mine, Schmiede, Hotel, Kiosk. Gegenstände: Siegel, Notizbuch, Schlüssel, Uhr. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Uhr“?",
+      "clues": [
+        "Molly wurde bei „Kiosk“ gesehen.",
+        "Ben wurde nicht bei „Mine“ gesehen.",
+        "Wer „Uhr“ trug, wurde nicht bei „Schmiede“ gesehen.",
+        "Wer „Siegel“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Wer „Uhr“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Wer „Notizbuch“ trug, wurde nicht bei „Schmiede“ gesehen.",
+        "Wer „Schlüssel“ trug, wurde bei „Mine“ gesehen.",
+        "Clara wurde bei „Schmiede“ gesehen."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc",
+        "Molly"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Hotel, Uhr; Clara: Schmiede, Siegel; Doc: Mine, Schlüssel; Molly: Kiosk, Notizbuch.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 5
+      }
+    }
+  },
+  {
+    "week": 22,
+    "knobler": {
+      "type": "code",
+      "title": "Das geheime Schließfach",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "523",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "741",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "716",
+          "right": 1,
+          "wrong": 1
+        }
+      ],
+      "answer": "763",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 763 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das geheime Schließfach – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "8173",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "5402",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "6451",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "7438",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "4780",
+          "right": 0,
+          "wrong": 1
+        }
+      ],
+      "answer": "6305",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 6305 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 23,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 6",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "000075402000092300490300000000000080123706000086000123030509000069001807000000069",
+      "solution": "318675492675492318492318675954123786123786954786954123837569241569241837241837569",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 6 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "029010000000500680860070000140005002900164500000008000000200764200000005000059000",
+      "solution": "529816347437592681861473259146735892982164573753928416395281764218647935674359128",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 37
+      }
+    }
+  },
+  {
+    "week": 24,
+    "knobler": {
+      "type": "zahl",
+      "title": "Das Pokerturnier",
+      "question": "8 Personen treten gegeneinander an. Jede spielt gegen jede andere genau 1 Partie. Wie viele Partien finden insgesamt statt?",
+      "answer": "28",
+      "hint": "Zähle ungeordnete Paare und beachte, wie oft jedes Paar spielt.",
+      "explanation": "Es gibt 8 × 7 / 2 = 28 verschiedene Paare. Mal 1 ergibt 28 Partien.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Das Pokerturnier – Meisterklasse",
+      "question": "9 Personen treten gegeneinander an. Jede spielt gegen jede andere genau 2 Partien. Wie viele Partien finden insgesamt statt?",
+      "answer": "72",
+      "hint": "Zähle ungeordnete Paare und beachte, wie oft jedes Paar spielt.",
+      "explanation": "Es gibt 9 × 8 / 2 = 36 verschiedene Paare. Mal 2 ergibt 72 Partien.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 25,
+    "knobler": {
+      "type": "western",
+      "title": "Spuren am Canyon",
+      "question": "Nach einem Sandsturm muss eine Gruppe ihre Ausrüstung zuordnen. Personen: Ada, Billy, Cole. Orte: Brunnen, Sheriffbüro, Lager. Gegenstände: Telegramm, Hufeisen, Medaillon. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Hufeisen“?",
+      "clues": [
+        "Cole wurde nicht bei „Lager“ gesehen.",
+        "Wer „Medaillon“ trug, wurde nicht bei „Sheriffbüro“ gesehen.",
+        "Billy wurde bei „Sheriffbüro“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Brunnen“ gesehen.",
+        "Wer „Telegramm“ trug, wurde bei „Brunnen“ gesehen."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Lager, Medaillon; Billy: Sheriffbüro, Hufeisen; Cole: Brunnen, Telegramm.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Spuren am Canyon – Meisterfall",
+      "question": "Nach einem Sandsturm muss eine Gruppe ihre Ausrüstung zuordnen. Personen: Ada, Billy, Cole, June. Orte: Brunnen, Sheriffbüro, Lager, Kirche. Gegenstände: Telegramm, Hufeisen, Medaillon, Steckbrief. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Steckbrief“?",
+      "clues": [
+        "Wer „Steckbrief“ trug, wurde nicht bei „Kirche“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Lager“ gesehen.",
+        "Wer „Telegramm“ trug, wurde bei „Brunnen“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Kirche“ gesehen.",
+        "Cole hatte „Hufeisen“ bei sich.",
+        "Ada wurde bei „Sheriffbüro“ gesehen.",
+        "Billy wurde bei „Kirche“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Kirche“ gesehen."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole",
+        "June"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Sheriffbüro, Steckbrief; Billy: Kirche, Medaillon; Cole: Lager, Hufeisen; June: Brunnen, Telegramm.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 4
+      }
+    }
+  },
+  {
+    "week": 26,
+    "knobler": {
+      "type": "code",
+      "title": "Der Tresor von Silver Creek",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "246",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "761",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "173",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "423",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 423 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Der Tresor von Silver Creek – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "6372",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "4580",
+          "right": 0,
+          "wrong": 3
+        },
+        {
+          "code": "8376",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "1427",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "4083",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "8465",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 8465 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 27,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 7",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "300651028000000000005400079203060004000105003054000096000003900061000007830910500",
+      "solution": "379651428428397615615482379283769154796145283154238796542873961961524837837916542",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 7 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "089000200307000198000090005040000507090000030071036000020000450000304000000069080",
+      "solution": "189573246357642198264891375643928517892715634571436829926187453718354962435269781",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 43
+      }
+    }
+  },
+  {
+    "week": 28,
+    "knobler": {
+      "type": "zahl",
+      "title": "Geheime Schließfächer",
+      "question": "Ein Code besteht aus 4 verschiedenen Ziffern von 1 bis 9. Die letzte Ziffer muss gerade sein. Wie viele mögliche Codes gibt es?",
+      "answer": "1344",
+      "hint": "Wähle die letzte Ziffer zuerst; alle anderen Positionen haben dann jeweils weniger Möglichkeiten.",
+      "explanation": "Eine vollständige Enumeration aller Ziffernfolgen ohne Wiederholung ergibt genau 1344 Codes.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Geheime Schließfächer – Meisterklasse",
+      "question": "Ein Code besteht aus 5 verschiedenen Ziffern von 1 bis 9. Die letzte Ziffer muss gerade sein; außerdem muss die erste Ziffer kleiner als 5 sein. Wie viele mögliche Codes gibt es?",
+      "answer": "2940",
+      "hint": "Wähle die letzte Ziffer zuerst; alle anderen Positionen haben dann jeweils weniger Möglichkeiten.",
+      "explanation": "Eine vollständige Enumeration aller Ziffernfolgen ohne Wiederholung ergibt genau 2940 Codes.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 29,
+    "knobler": {
+      "type": "western",
+      "title": "Der geheimnisvolle Viehtrieb",
+      "question": "Auf der Ranch sind verschiedene Ausrüstungsstücke unter die Leute geraten. Personen: Eliza, Finn, Gus. Orte: Brunnen, Sheriffbüro, Lager. Gegenstände: Telegramm, Hufeisen, Medaillon. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Hufeisen“?",
+      "clues": [
+        "Gus wurde nicht bei „Lager“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Lager“ gesehen.",
+        "Wer „Medaillon“ trug, wurde nicht bei „Sheriffbüro“ gesehen.",
+        "Eliza wurde bei „Sheriffbüro“ gesehen.",
+        "Wer „Medaillon“ trug, wurde nicht bei „Lager“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Sheriffbüro, Telegramm; Finn: Lager, Hufeisen; Gus: Brunnen, Medaillon.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der geheimnisvolle Viehtrieb – Meisterfall",
+      "question": "Auf der Ranch sind verschiedene Ausrüstungsstücke unter die Leute geraten. Personen: Eliza, Finn, Gus, Nora. Orte: Brunnen, Sheriffbüro, Lager, Kirche. Gegenstände: Telegramm, Hufeisen, Medaillon, Steckbrief. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Telegramm“?",
+      "clues": [
+        "Wer „Medaillon“ trug, wurde nicht bei „Kirche“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Kirche“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Lager“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Lager“ gesehen.",
+        "Eliza hatte „Steckbrief“ bei sich.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Sheriffbüro“ gesehen.",
+        "Gus wurde bei „Lager“ gesehen.",
+        "Finn wurde nicht bei „Sheriffbüro“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Kirche“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus",
+        "Nora"
+      ],
+      "answer": 3,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Kirche, Steckbrief; Finn: Brunnen, Hufeisen; Gus: Lager, Medaillon; Nora: Sheriffbüro, Telegramm.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 9,
+        "negative_clues": 7
+      }
+    }
+  },
+  {
+    "week": 30,
+    "knobler": {
+      "type": "code",
+      "title": "Das Rätsel der Bank",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "473",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "534",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "135",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "314",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 314 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das Rätsel der Bank – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "0841",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "3760",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "3784",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "3462",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "2486",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "2713",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 2713 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 31,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 8",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "260300975000079020009604003006240581800000002000000607090031008300000260000900000",
+      "solution": "264318975138579426759624813976243581815796342423185697692431758341857269587962134",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 8 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "970300506023050009001000000230000800010007360004000005000560000100008000000091420",
+      "solution": "978324516423156789651879234236915847519487362784632195842563971197248653365791428",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 46
+      }
+    }
+  },
+  {
+    "week": 32,
+    "knobler": {
+      "type": "zahl",
+      "title": "Die Flussüberquerung",
+      "question": "Ein Fährmann muss Wolf, Ziege und Kohlkopf über den Fluss bringen. Das Boot trägt außer ihm nur eines der drei Dinge. Ohne ihn darf der Wolf nicht mit der Ziege und die Ziege nicht mit dem Kohl alleinbleiben. Wie viele Überfahrten sind mindestens nötig?",
+      "answer": "7",
+      "hint": "Zuerst die Ziege hinüber; danach musst du sie möglicherweise wieder zurückholen.",
+      "explanation": "Mit 7 Fahrten geht es: Ziege hin, allein zurück, Wolf hin, Ziege zurück, Kohl hin, allein zurück, Ziege hin. Eine Suche über alle sicheren Zustände zeigt, dass weniger nicht geht.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Die Schlucht der Goldsucher – Meisterklasse",
+      "question": "Drei Goldsucher und drei Räuber müssen mit einem Boot für höchstens zwei Personen über einen Fluss. Auf keinem Ufer dürfen die Räuber die Goldsucher zahlenmäßig übertreffen, solange dort Goldsucher sind. Das Boot fährt nur besetzt. Wie viele Überfahrten sind mindestens nötig?",
+      "answer": "11",
+      "hint": "Zwei Räuber können zuerst hinüberfahren. Auch die Rückfahrten zählen.",
+      "explanation": "Mit 11 Fahrten ist eine sichere Lösung möglich; eine vollständige Breitensuche über alle erlaubten Ufer- und Bootspositionen zeigt, dass dies minimal ist.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 33,
+    "knobler": {
+      "type": "western",
+      "title": "Die Postkutsche um Mitternacht",
+      "question": "Am Haltepunkt wurden mehrere Gegenstände vertauscht. Personen: Annie, Buck, Cody. Orte: Saloon, Bahnhof, Stall. Gegenstände: Telegramm, Hufeisen, Medaillon. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Medaillon“?",
+      "clues": [
+        "Wer „Medaillon“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Annie wurde bei „Bahnhof“ gesehen.",
+        "Cody hatte „Hufeisen“ bei sich.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Medaillon“ trug, wurde nicht bei „Stall“ gesehen."
+      ],
+      "options": [
+        "Annie",
+        "Buck",
+        "Cody"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Annie: Bahnhof, Medaillon; Buck: Saloon, Telegramm; Cody: Stall, Hufeisen.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Die Postkutsche um Mitternacht – Meisterfall",
+      "question": "Am Haltepunkt wurden mehrere Gegenstände vertauscht. Personen: Annie, Buck, Cody, Mae. Orte: Saloon, Bahnhof, Stall, Bank. Gegenstände: Telegramm, Hufeisen, Medaillon, Steckbrief. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Hufeisen“?",
+      "clues": [
+        "Cody wurde bei „Bahnhof“ gesehen.",
+        "Mae wurde bei „Stall“ gesehen.",
+        "Wer „Telegramm“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Steckbrief“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Buck wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Medaillon“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Wer „Steckbrief“ trug, wurde nicht bei „Bank“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde bei „Stall“ gesehen.",
+        "Wer „Hufeisen“ trug, wurde nicht bei „Saloon“ gesehen."
+      ],
+      "options": [
+        "Annie",
+        "Buck",
+        "Cody",
+        "Mae"
+      ],
+      "answer": 3,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Annie: Saloon, Medaillon; Buck: Bank, Telegramm; Cody: Bahnhof, Steckbrief; Mae: Stall, Hufeisen.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 9,
+        "negative_clues": 6
+      }
+    }
+  },
+  {
+    "week": 34,
+    "knobler": {
+      "type": "code",
+      "title": "Die Kombination des Marshals",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "673",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "713",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "162",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "271",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 271 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Die Kombination des Marshals – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "2150",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "7364",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "1862",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "0421",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "8053",
+          "right": 2,
+          "wrong": 1
+        }
+      ],
+      "answer": "8034",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 8034 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 35,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 9",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "000120450005986000102000600016500008073049000800000030000000006029010070400692500",
+      "solution": "968123457745986321132754689216537948573849162894261735351478296629315874487692513",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 9 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "040090000208400000070000450300209000051000090900008634096020000100060870000000040",
+      "solution": "543796128218435769679182453364279581851643297927518634496827315135964872782351946",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 28
+      }
+    }
+  },
+  {
+    "week": 36,
+    "knobler": {
+      "type": "zahl",
+      "title": "Die Straßen von Dodge City",
+      "question": "Auf einem Gitter gehst du von (0,0) nach (4,4) und darfst nur nach rechts oder oben gehen, jeweils einen Schritt. Die Kreuzung(en) (2,2) sind gesperrt. Wie viele Wege gibt es?",
+      "answer": "34",
+      "hint": "An jeder freien Kreuzung ist die Anzahl der Wege die Summe aus den zwei Vorgängern (links und unten).",
+      "explanation": "Die Wegezahl folgt schrittweise aus der Rekursion W(x,y)=W(x−1,y)+W(x,y−1), mit W=0 an gesperrten Punkten. Am Ziel stehen 34 Wege.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Die Straßen von Dodge City – Meisterklasse",
+      "question": "Auf einem Gitter gehst du von (0,0) nach (6,5) und darfst nur nach rechts oder oben gehen, jeweils einen Schritt. Die Kreuzung(en) (2,2), (3,3) sind gesperrt. Wie viele Wege gibt es?",
+      "answer": "172",
+      "hint": "An jeder freien Kreuzung ist die Anzahl der Wege die Summe aus den zwei Vorgängern (links und unten).",
+      "explanation": "Die Wegezahl folgt schrittweise aus der Rekursion W(x,y)=W(x−1,y)+W(x,y−1), mit W=0 an gesperrten Punkten. Am Ziel stehen 172 Wege.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 37,
+    "knobler": {
+      "type": "western",
+      "title": "Das Duell der Goldsucher",
+      "question": "Im Goldgräberlager versucht man nach einem Streit die Besitztümer zu sortieren. Personen: Rosa, Sam, Tex. Orte: Saloon, Bahnhof, Stall. Gegenstände: Tagebuch, Brief, Schürfplan. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Brief“?",
+      "clues": [
+        "Wer „Tagebuch“ trug, wurde nicht bei „Stall“ gesehen.",
+        "Sam wurde bei „Saloon“ gesehen.",
+        "Tex hatte „Schürfplan“ nicht bei sich.",
+        "Wer „Brief“ trug, wurde bei „Bahnhof“ gesehen.",
+        "Wer „Schürfplan“ trug, wurde nicht bei „Saloon“ gesehen."
+      ],
+      "options": [
+        "Rosa",
+        "Sam",
+        "Tex"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Rosa: Stall, Schürfplan; Sam: Saloon, Tagebuch; Tex: Bahnhof, Brief.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Das Duell der Goldsucher – Meisterfall",
+      "question": "Im Goldgräberlager versucht man nach einem Streit die Besitztümer zu sortieren. Personen: Rosa, Sam, Tex, Will. Orte: Saloon, Bahnhof, Stall, Bank. Gegenstände: Tagebuch, Brief, Schürfplan, Werkzeugtasche. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Werkzeugtasche“?",
+      "clues": [
+        "Sam wurde bei „Saloon“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Bank“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Brief“ trug, wurde nicht bei „Saloon“ gesehen.",
+        "Wer „Brief“ trug, wurde nicht bei „Bank“ gesehen.",
+        "Will hatte „Schürfplan“ bei sich.",
+        "Tex wurde nicht bei „Bahnhof“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Bahnhof“ gesehen."
+      ],
+      "options": [
+        "Rosa",
+        "Sam",
+        "Tex",
+        "Will"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Rosa: Bahnhof, Brief; Sam: Saloon, Werkzeugtasche; Tex: Stall, Tagebuch; Will: Bank, Schürfplan.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 6
+      }
+    }
+  },
+  {
+    "week": 38,
+    "knobler": {
+      "type": "code",
+      "title": "Der Funkcode",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "467",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "153",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "736",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "263",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 263 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Der Funkcode – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "5314",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "0578",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "2641",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "8067",
+          "right": 0,
+          "wrong": 3
+        },
+        {
+          "code": "3407",
+          "right": 0,
+          "wrong": 3
+        }
+      ],
+      "answer": "0736",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 0736 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 39,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 10",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "570001000800300000020057090065079001100500007008400600600090020352768000000030800",
+      "solution": "576981234819342765423657198265879341134526987798413652687194523352768419941235876",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 10 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "040100500006000800007056004000904000200070000090800730100039082000000000000240157",
+      "solution": "942187563536492871817356924753964218281573649694821735175639482428715396369248157",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 47
+      }
+    }
+  },
+  {
+    "week": 40,
+    "knobler": {
+      "type": "zahl",
+      "title": "Zwei Reiter",
+      "question": "Zwei Reiter starten gleichzeitig von zwei 150 km entfernten Ranches aufeinander zu. Einer reitet 45 km/h, der andere 30 km/h. Nach wie vielen Minuten treffen sie sich?",
+      "answer": "120",
+      "hint": "Addiere die Geschwindigkeiten, denn sie bewegen sich aufeinander zu.",
+      "explanation": "Gemeinsam verkleinern sie den Abstand mit 75 km/h. 150/75 = 2 Stunden = 120 Minuten.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Die verspätete Postkutsche – Meisterklasse",
+      "question": "Zwei Stationen liegen 205 km auseinander. Von der westlichen Station startet um 8 Uhr eine Kutsche mit 30 km/h Richtung Osten. Von der östlichen Station fährt um 9 Uhr eine Kutsche mit 40 km/h Richtung Westen los. Wie viele Minuten nach 9 Uhr begegnen sie sich?",
+      "answer": "150",
+      "hint": "Um 9 Uhr hat die erste Kutsche bereits 30 km zurückgelegt.",
+      "explanation": "Um 9 Uhr verbleiben 175 km. Beide nähern sich mit 70 km/h: 175/70 = 2,5 Stunden = 150 Minuten.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 41,
+    "knobler": {
+      "type": "western",
+      "title": "Die Ermittlungen des Marshals",
+      "question": "Der Marshal rekonstruiert die Wege mehrerer Reisender. Personen: Ben, Clara, Doc. Orte: Brücke, Ranch, Poststation. Gegenstände: Tagebuch, Brief, Schürfplan. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Brief“?",
+      "clues": [
+        "Doc wurde bei „Poststation“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Ranch“ gesehen.",
+        "Clara hatte „Tagebuch“ nicht bei sich.",
+        "Wer „Schürfplan“ trug, wurde nicht bei „Ranch“ gesehen."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc"
+      ],
+      "answer": 1,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Brücke, Tagebuch; Clara: Ranch, Brief; Doc: Poststation, Schürfplan.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Die Ermittlungen des Marshals – Meisterfall",
+      "question": "Der Marshal rekonstruiert die Wege mehrerer Reisender. Personen: Ben, Clara, Doc, Molly. Orte: Brücke, Ranch, Poststation, Mühle. Gegenstände: Tagebuch, Brief, Schürfplan, Werkzeugtasche. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Tagebuch“?",
+      "clues": [
+        "Wer „Brief“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Wer „Brief“ trug, wurde bei „Brücke“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Ben wurde bei „Ranch“ gesehen.",
+        "Wer „Schürfplan“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Doc hatte „Brief“ bei sich.",
+        "Clara hatte „Tagebuch“ nicht bei sich.",
+        "Wer „Tagebuch“ trug, wurde nicht bei „Ranch“ gesehen."
+      ],
+      "options": [
+        "Ben",
+        "Clara",
+        "Doc",
+        "Molly"
+      ],
+      "answer": 3,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ben: Ranch, Schürfplan; Clara: Poststation, Werkzeugtasche; Doc: Brücke, Brief; Molly: Mühle, Tagebuch.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 5
+      }
+    }
+  },
+  {
+    "week": 42,
+    "knobler": {
+      "type": "code",
+      "title": "Das Depot im Canyon",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "274",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "452",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "134",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "654",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 654 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das Depot im Canyon – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "6817",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "0532",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "0431",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "4176",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "7543",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "0274",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 0274 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 43,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 11",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "032000410000417006000036800000781043180600000046000080470000090001000002065100300",
+      "solution": "632859417958417236714236859529781643187643925346925781473562198891374562265198374",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 11 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "096270100000050002003000069000030000050002000802104000480001000900300400205000910",
+      "solution": "596273184148956732723418569614539827359782641872164395487691253961325478235847916",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 33
+      }
+    }
+  },
+  {
+    "week": 44,
+    "knobler": {
+      "type": "zahl",
+      "title": "Plätze beim Festmahl",
+      "question": "5 verschiedene Personen sitzen an einem runden Tisch. Drehungen gelten als gleich, Spiegelungen als verschieden. A und B dürfen jeweils nicht nebeneinandersitzen. Wie viele Sitzordnungen sind möglich?",
+      "answer": "12",
+      "hint": "Fixiere eine Person auf ihrem Platz, damit Drehungen nicht mehrfach zählen.",
+      "explanation": "Alle Anordnungen mit festem Sitzplatz einer Person wurden geprüft; nach Ausschluss verbotener Nachbarschaften bleiben 12 übrig.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Plätze beim Festmahl – Meisterklasse",
+      "question": "6 verschiedene Personen sitzen an einem runden Tisch. Drehungen gelten als gleich, Spiegelungen als verschieden. A und B sowie C und D dürfen jeweils nicht nebeneinandersitzen. Wie viele Sitzordnungen sind möglich?",
+      "answer": "48",
+      "hint": "Fixiere eine Person auf ihrem Platz, damit Drehungen nicht mehrfach zählen.",
+      "explanation": "Alle Anordnungen mit festem Sitzplatz einer Person wurden geprüft; nach Ausschluss verbotener Nachbarschaften bleiben 48 übrig.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 45,
+    "knobler": {
+      "type": "western",
+      "title": "Der Vorfall am Stadtfest",
+      "question": "Vor dem Stadtfest werden Gegenstände und Aufenthaltsorte überprüft. Personen: Ada, Billy, Cole. Orte: Brücke, Ranch, Poststation. Gegenstände: Tagebuch, Brief, Schürfplan. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Schürfplan“?",
+      "clues": [
+        "Wer „Tagebuch“ trug, wurde bei „Poststation“ gesehen.",
+        "Billy hatte „Brief“ bei sich.",
+        "Wer „Schürfplan“ trug, wurde nicht bei „Ranch“ gesehen.",
+        "Cole hatte „Tagebuch“ nicht bei sich.",
+        "Wer „Brief“ trug, wurde nicht bei „Brücke“ gesehen."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Poststation, Tagebuch; Billy: Ranch, Brief; Cole: Brücke, Schürfplan.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 3
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der Vorfall am Stadtfest – Meisterfall",
+      "question": "Vor dem Stadtfest werden Gegenstände und Aufenthaltsorte überprüft. Personen: Ada, Billy, Cole, June. Orte: Brücke, Ranch, Poststation, Mühle. Gegenstände: Tagebuch, Brief, Schürfplan, Werkzeugtasche. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Schürfplan“?",
+      "clues": [
+        "Wer „Schürfplan“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Cole hatte „Tagebuch“ bei sich.",
+        "Ada hatte „Brief“ nicht bei sich.",
+        "Wer „Werkzeugtasche“ trug, wurde nicht bei „Poststation“ gesehen.",
+        "Billy wurde bei „Mühle“ gesehen.",
+        "Wer „Brief“ trug, wurde nicht bei „Ranch“ gesehen.",
+        "Wer „Tagebuch“ trug, wurde bei „Brücke“ gesehen.",
+        "Wer „Werkzeugtasche“ trug, wurde nicht bei „Ranch“ gesehen."
+      ],
+      "options": [
+        "Ada",
+        "Billy",
+        "Cole",
+        "June"
+      ],
+      "answer": 0,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Ada: Ranch, Schürfplan; Billy: Mühle, Werkzeugtasche; Cole: Brücke, Tagebuch; June: Poststation, Brief.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 8,
+        "negative_clues": 5
+      }
+    }
+  },
+  {
+    "week": 46,
+    "knobler": {
+      "type": "code",
+      "title": "Das Messingschloss",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "463",
+          "right": 1,
+          "wrong": 0
+        },
+        {
+          "code": "354",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "275",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "762",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 762 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Das Messingschloss – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "5034",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "8627",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "0613",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "8716",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "5721",
+          "right": 0,
+          "wrong": 3
+        }
+      ],
+      "answer": "8152",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 8152 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 47,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 12",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "060009120100600094840000006600240010008001639000903080086000000500090041000300900",
+      "solution": "365489127172635894849712356693248715428571639751963482986124573537896241214357968",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 12 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "610090050800000012004600000073106020106900003000070000000000000080001209400060705",
+      "solution": "612897354897354612354612897573146928146928573928573146269785431785431269431269785",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 44
+      }
+    }
+  },
+  {
+    "week": 48,
+    "knobler": {
+      "type": "zahl",
+      "title": "Das Proviantlager",
+      "question": "In drei Wagen liegen 180 Portionen. Wagen B enthält doppelt so viele Portionen wie A, und C enthält dreimal so viele wie A. Wie viele Portionen liegen in Wagen C?",
+      "answer": "90",
+      "hint": "Das Verhältnis ist 1 : 2 : 3.",
+      "explanation": "180 / 6 = 30 Portionen je Anteil. Wagen C enthält 3 × 30 = 90.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Rationen für die Mannschaft – Meisterklasse",
+      "question": "In drei Wagen liegen zusammen 300 Portionen. Wagen B hat 25 % mehr Portionen als Wagen C. Wagen A hat 20 % mehr als Wagen B. Wie viele Portionen sind in Wagen A?",
+      "answer": "120",
+      "hint": "Setze C=x; daraus ergeben sich B=1,25x und A=1,5x.",
+      "explanation": "A+B+C = 1,5x+1,25x+x=3,75x=300. Also x=80 und A=120.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  },
+  {
+    "week": 49,
+    "knobler": {
+      "type": "western",
+      "title": "Der letzte Fall des Sheriffs",
+      "question": "Der Sheriff hat seine letzten Hinweise gesammelt, um einen Gegenstand wiederzufinden. Personen: Eliza, Finn, Gus. Orte: Mine, Schmiede, Hotel. Gegenstände: Goldkarte, Silberbeutel, Landkarte. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Goldkarte“?",
+      "clues": [
+        "Wer „Goldkarte“ trug, wurde nicht bei „Mine“ gesehen.",
+        "Finn hatte „Silberbeutel“ nicht bei sich.",
+        "Gus wurde bei „Schmiede“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde nicht bei „Hotel“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Hotel“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Mine, Silberbeutel; Finn: Hotel, Landkarte; Gus: Schmiede, Goldkarte.",
+      "proof": {
+        "models": 1,
+        "people": 3,
+        "clues": 5,
+        "negative_clues": 4
+      }
+    },
+    "meister": {
+      "type": "western",
+      "title": "Der letzte Fall des Sheriffs – Meisterfall",
+      "question": "Der Sheriff hat seine letzten Hinweise gesammelt, um einen Gegenstand wiederzufinden. Personen: Eliza, Finn, Gus, Nora. Orte: Mine, Schmiede, Hotel, Kiosk. Gegenstände: Goldkarte, Silberbeutel, Landkarte, Kompass. Jede Person war an genau einem der Orte und hatte genau einen der Gegenstände. Alle Orte und Gegenstände kommen jeweils einmal vor. Sämtliche Hinweise sind wahr. Wer hatte „Landkarte“?",
+      "clues": [
+        "Eliza hatte „Kompass“ bei sich.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Kiosk“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Schmiede“ gesehen.",
+        "Wer „Landkarte“ trug, wurde nicht bei „Mine“ gesehen.",
+        "Wer „Silberbeutel“ trug, wurde bei „Mine“ gesehen.",
+        "Gus wurde nicht bei „Hotel“ gesehen.",
+        "Nora wurde bei „Mine“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Schmiede“ gesehen.",
+        "Wer „Goldkarte“ trug, wurde nicht bei „Mine“ gesehen."
+      ],
+      "options": [
+        "Eliza",
+        "Finn",
+        "Gus",
+        "Nora"
+      ],
+      "answer": 2,
+      "hint": "Zeichne eine Tabelle mit Personen, Orten und Gegenständen. Aus „nicht“ folgen Ausschlüsse; pro Kategorie kommt jeder Eintrag nur einmal vor.",
+      "explanation": "Die einzige Zuordnung, die sämtliche Hinweise erfüllt, lautet: Eliza: Schmiede, Kompass; Finn: Hotel, Goldkarte; Gus: Kiosk, Landkarte; Nora: Mine, Silberbeutel.",
+      "proof": {
+        "models": 1,
+        "people": 4,
+        "clues": 9,
+        "negative_clues": 6
+      }
+    }
+  },
+  {
+    "week": 50,
+    "knobler": {
+      "type": "code",
+      "title": "Der letzte Geheimcode",
+      "question": "Ein Zahlenschloss hat einen 3-stelligen Code. Er besteht aus verschiedenen Ziffern aus 1, 2, 3, 4, 5, 6, 7. Die Ziffer 0 gehört nicht zum Code. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "473",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "267",
+          "right": 0,
+          "wrong": 0
+        },
+        {
+          "code": "741",
+          "right": 1,
+          "wrong": 0
+        }
+      ],
+      "answer": "345",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 345 erfüllt alle 3 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 3,
+        "clues": 3
+      }
+    },
+    "meister": {
+      "type": "code",
+      "title": "Der letzte Geheimcode – Profi",
+      "question": "Ein Zahlenschloss hat einen 4-stelligen Code. Er besteht aus verschiedenen Ziffern aus 0, 1, 2, 3, 4, 5, 6, 7, 8. Führende Nullen sind erlaubt. Jeder Versuch liefert genaue Angaben: „Richtiger Platz“ bedeutet Ziffer und Position stimmen; „Anderer Platz“ bedeutet die Ziffer ist enthalten, steht aber woanders. Welcher Code öffnet das Schloss?",
+      "guesses": [
+        {
+          "code": "5386",
+          "right": 0,
+          "wrong": 1
+        },
+        {
+          "code": "1024",
+          "right": 1,
+          "wrong": 1
+        },
+        {
+          "code": "4853",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "2684",
+          "right": 0,
+          "wrong": 2
+        },
+        {
+          "code": "1542",
+          "right": 0,
+          "wrong": 2
+        }
+      ],
+      "answer": "3427",
+      "hint": "Streiche zunächst Ziffern aus, die bei einem Versuch weder am richtigen noch an einem anderen Platz vorkommen. Vergleiche dann die übrigen Positionen.",
+      "explanation": "Nur 3427 erfüllt alle 5 Hinweise gleichzeitig. Die beiden Spalten sind bei jedem Versuch exakt nachgezählt.",
+      "proof": {
+        "possibilities": 1,
+        "digits": 4,
+        "clues": 5
+      }
+    }
+  },
+  {
+    "week": 51,
+    "knobler": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 13",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "305600000810000002000870435080700000564000000700500829003460090000080510070000240",
+      "solution": "345629187817354962692871435289713654564298371731546829153462798426987513978135246",
+      "hint": "Hier reichen zunächst einzelne mögliche Zahlen in Zeilen, Spalten und Blöcken. Arbeite systematisch.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 31,
+        "singlesRemaining": 0
+      }
+    },
+    "meister": {
+      "type": "sudoku",
+      "title": "Sudoku Nr. 13 – Meisterklasse",
+      "question": "Jede Zahl von 1 bis 9 steht genau einmal in jeder Zeile, Spalte und jedem 3×3-Block. Fülle alle freien Felder.",
+      "grid": "000000050700080090600735008030100027100002500000040000075000060800050000341890000",
+      "solution": "418629753753481692692735418534168927186972534927543186275314869869257341341896275",
+      "hint": "Einzelkandidaten reichen hier nicht aus. Prüfe Kandidatenpaare, verborgene Paare und die Wechselwirkung zwischen Blöcken und Reihen.",
+      "explanation": "Das Raster ist eindeutig lösbar. Die Lösung wurde rechnerisch auf genau eine vollständige Belegung geprüft.",
+      "proof": {
+        "solutions": 1,
+        "givens": 27,
+        "singlesRemaining": 40
+      }
+    }
+  },
+  {
+    "week": 52,
+    "knobler": {
+      "type": "zahl",
+      "title": "Die schweren Goldstücke",
+      "question": "Unter 27 äußerlich gleichen Münzen ist genau eine schwerer. Mit einer Balkenwaage, die nur links schwerer, rechts schwerer oder Gleichgewicht zeigt: Wie viele Wägungen brauchst du im schlimmsten Fall mindestens?",
+      "answer": "3",
+      "hint": "Jede Wägung hat drei mögliche Ergebnisse. Teile die Münzen möglichst gleichmäßig.",
+      "explanation": "3³ = 27. Du teilst 27 in 3 Gruppen à 9, danach 9 in 3 à 3, danach 3 in einzelne Münzen. Drei Wägungen genügen und weniger können 27 Möglichkeiten nicht sicher unterscheiden.",
+      "proof": {
+        "calculated": true
+      }
+    },
+    "meister": {
+      "type": "zahl",
+      "title": "Die Prüfung des Münzmeisters – Meisterklasse",
+      "question": "Unter 81 äußerlich gleichen Münzen ist genau eine schwerer. Mit einer Balkenwaage (links schwerer / rechts schwerer / Gleichgewicht): Wie viele Wägungen brauchst du im schlimmsten Fall mindestens?",
+      "answer": "4",
+      "hint": "Teile jedes Mal die noch möglichen Kandidaten in drei gleich große Gruppen.",
+      "explanation": "Mit jeder Wägung sinkt die Zahl der möglichen Münzen um Faktor 3. 3⁴=81, also vier Wägungen; drei können höchstens 27 Kandidaten unterscheiden.",
+      "proof": {
+        "calculated": true
+      }
+    }
+  }
+];
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const WEEKS = window.BESTOPI_PUZZLES;
+  if (!Array.isArray(WEEKS) || WEEKS.length !== 52) {
+    document.getElementById('puzzle-content').textContent = 'Die Rätsel konnten nicht geladen werden.';
+    return;
+  }
+  const START = Date.UTC(2026, 11, 21);
+  const DAY = 86400000;
+  const PREFIX = 'bestopi-v2:';
+  const TYPE_NAMES = {
+    western: '🤠 Western-Krimi', code: '🔐 Geheimcode',
+    sudoku: '▦ Sudoku', zahl: '✦ Zahlenknobelei'
+  };
+  const LEVELS = {knobler: 'Knobler', meister: 'Meisterklasse'};
+  const $ = (id) => document.getElementById(id);
+  const safe = (x) => String(x).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const read = (key, fallback = null) => {
+    try {const x = localStorage.getItem(PREFIX + key); return x === null ? fallback : JSON.parse(x);} catch {return fallback;}
+  };
+  const save = (key, value) => {
+    try {localStorage.setItem(PREFIX + key, JSON.stringify(value));} catch { /* Auch ohne Speicherung spielbar. */ }
+  };
+  function berlinTodayUTC() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(new Date());
+    const o = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+    return Date.UTC(Number(o.year),Number(o.month)-1,Number(o.day));
+  }
+  const rawWeek = Math.floor((berlinTodayUTC()-START)/(7*DAY));
+  const currentWeek = Math.max(0,Math.min(51,rawWeek));
+  let activeWeek = currentWeek;
+  let activeLevel = read('last-level','knobler') === 'meister' ? 'meister' : 'knobler';
+  let hintVisible = false;
+  let solutionVisible = false;
+  let feedback = null;
+
+  const key = (part) => `${part}:${activeWeek}:${activeLevel}`;
+  const puzzle = () => WEEKS[activeWeek][activeLevel];
+  const solved = (week,level) => read(`solved:${week}:${level}`,false) === true;
+  function markSolved() {
+    save(key('solved'),true);
+    $('completed-note').hidden = false;
+    updateProgress();
+  }
+  const monday = (n) => new Date(START + n*7*DAY);
+  const range = (n) => {
+    const f = new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    return `${f.format(monday(n))} bis ${f.format(new Date(START+(n*7+6)*DAY))}`;
+  };
+  function flash(text,good=false) {
+    feedback = {text,good};
+    const node=$('feedback');
+    if (!node) return;
+    node.hidden=false;
+    node.textContent=text;
+    node.className=`answer-feedback ${good?'good':'bad'}`;
+    node.setAttribute('role','status');
+  }
+  function resetTemporary() { hintVisible=false; solutionVisible=false; feedback=null; }
+  function baseMarkup(p) {
+    return `<div class="puzzle-type">${TYPE_NAMES[p.type]}</div>
+      <div id="completed-note" ${solved(activeWeek,activeLevel)?'':'hidden'}>
+      <span class="completed-stamp">✓ Diese Herausforderung hast du geschafft!</span></div>
+      <h3 class="puzzle-title">${safe(p.title)}</h3>
+      <p class="puzzle-description">${safe(p.question)}</p>`;
+  }
+  function answerButton(p) {
+    return `<div class="actions helper-actions">
+      <button class="btn btn-secondary" id="hint-button" type="button">💡 ${hintVisible?'Tipp ausblenden':'Einen Tipp bekommen'}</button>
+      <button class="btn btn-text" id="solution-button" type="button">${solutionVisible?'Lösung verbergen':'Auflösung ansehen'}</button>
+      <button class="btn btn-secondary" id="print-button" type="button">🖨 Rätsel drucken</button>
+    </div>
+    <details class="notes-panel"><summary>✎ Mein Notizzettel</summary>
+      <label for="puzzle-notes">Hier kannst du deine Überlegungen notieren.</label>
+      <textarea id="puzzle-notes" rows="4" spellcheck="false" placeholder="Spuren, Zahlen, Ausschlüsse …"></textarea>
+      <small>Wird nur auf diesem Gerät gespeichert.</small>
+    </details>
+    <div id="auxiliary"></div>`;
+  }
+  function solutionMarkup(p) {
+    if (p.type === 'sudoku') {
+      return `<div class="solution-sudoku" aria-label="Vollständiges Sudoku-Lösungsraster">
+        ${[...p.solution].map((v,i)=>`<span class="${i%9===2||i%9===5?'border-right':''} ${Math.floor(i/9)===2||Math.floor(i/9)===5?'border-bottom':''}">${v}</span>`).join('')}
+      </div>`;
+    }
+    if (p.type === 'western') return `<p><strong>Richtige Antwort:</strong> ${safe(p.options[p.answer])}</p>`;
+    return `<p><strong>Richtige Antwort:</strong> ${safe(p.answer)}</p>`;
+  }
+  function updateAux(p) {
+    $('hint-button').textContent = `💡 ${hintVisible?'Tipp ausblenden':'Einen Tipp bekommen'}`;
+    $('solution-button').textContent = solutionVisible?'Lösung verbergen':'Auflösung ansehen';
+    $('auxiliary').innerHTML = `${hintVisible?`<div class="hint-box"><strong>💡 Kleiner Hinweis</strong><p>${safe(p.hint)}</p></div>`:''}
+      ${solutionVisible?`<div class="solution-box"><strong>Die Auflösung</strong>${solutionMarkup(p)}<p>${safe(p.explanation)}</p></div>`:''}`;
+  }
+  function bindAux(p) {
+    $('hint-button').addEventListener('click',()=> {hintVisible=!hintVisible;updateAux(p);});
+    $('solution-button').addEventListener('click',()=> {solutionVisible=!solutionVisible;updateAux(p);});
+    $('print-button').addEventListener('click',()=> window.print());
+    const notes=$('puzzle-notes');
+    notes.value=read(key('notes'),'');
+    notes.addEventListener('input',()=>save(key('notes'),notes.value));
+    const wrapper=notes.closest('details');
+    wrapper.open=read(key('notes-open'),false)===true;
+    wrapper.addEventListener('toggle',()=>save(key('notes-open'),wrapper.open));
+    updateAux(p);
+  }
+  function restoreFeedback() {if (feedback)flash(feedback.text,feedback.good);}
+  function renderWestern(p) {
+    let picked = read(key('choice'),null);
+    $('puzzle-content').innerHTML=baseMarkup(p)+`
+      <div class="clue-paper"><div class="clue-head">AKTENNOTIZ DES SHERIFFS</div>
+      <ol class="clue-list">${p.clues.map(clue=>`<li>${safe(clue)}</li>`).join('')}</ol></div>
+      <p class="question-label">Wer ist die gesuchte Person?</p>
+      <div class="question-options" role="group" aria-label="Verdächtige">${p.options.map((name,i)=>`
+        <button type="button" class="option ${picked===i?'selected':''}" data-choice="${i}" aria-pressed="${picked===i}"><span class="option-letter">${String.fromCharCode(65+i)}</span>${safe(name)}</button>`).join('')}</div>
+      <div class="actions"><button class="btn btn-primary" id="check-answer" type="button">Antwort prüfen ✓</button></div>
+      <div id="feedback" class="answer-feedback" hidden aria-live="polite"></div>${answerButton(p)}`;
+    $('puzzle-content').querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+      picked=Number(btn.dataset.choice); save(key('choice'),picked);
+      $('puzzle-content').querySelectorAll('[data-choice]').forEach(b=>{
+        const v=Number(b.dataset.choice)===picked;
+        b.classList.toggle('selected',v);b.setAttribute('aria-pressed',String(v));
+      });
+    }));
+    $('check-answer').addEventListener('click',()=>{
+      if (picked===null) return flash('Wähle zuerst einen Namen.');
+      if (picked===p.answer) {markSolved();flash('⭐ Richtig, Opi! Der Fall ist aufgeklärt.',true);}
+      else flash('Diese Spur führt noch nicht ans Ziel. Überprüfe deine Zuordnungen.');
+    });
+    bindAux(p);restoreFeedback();
+  }
+  function renderCode(p) {
+    const value=read(key('answer'),'');
+    $('puzzle-content').innerHTML=baseMarkup(p)+`
+      <div class="clue-paper"><div class="clue-head">DIE BISHERIGEN VERSUCHE</div>
+      <div class="table-scroll"><table class="code-table"><thead><tr><th>Versuch</th><th>Richtiger Platz</th><th>Anderer Platz</th></tr></thead><tbody>
+      ${p.guesses.map(g=>`<tr><th scope="row" class="digits">${safe(g.code)}</th><td>${g.right}</td><td>${g.wrong}</td></tr>`).join('')}</tbody></table></div>
+      <p class="table-note">Beispiel: 1 / 2 bedeutet eine Ziffer an richtiger Position und zwei weitere an falscher Position.</p></div>
+      <form class="number-entry" id="code-form" novalidate><label for="code-input">Dein ${p.answer.length}-stelliger Code</label>
+      <div class="entry-row"><input id="code-input" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="${p.answer.length}" placeholder="${'•'.repeat(p.answer.length)}" value="${safe(value)}" />
+      <button class="btn btn-primary" type="submit">Code prüfen ✓</button></div></form>
+      <div id="feedback" class="answer-feedback" hidden aria-live="polite"></div>${answerButton(p)}`;
+    const input=$('code-input');
+    input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,p.answer.length);save(key('answer'),input.value);});
+    $('code-form').addEventListener('submit',e=>{
+      e.preventDefault();
+      const val=input.value.trim();
+      if (val.length!==p.answer.length)return flash(`Trage genau ${p.answer.length} Ziffern ein.`);
+      if (val===p.answer) {markSolved();flash('⭐ Kombiniert wie ein Profi! Das Schloss ist offen.',true);}
+      else flash('Noch verschlossen. Prüfe jede Zeile der Tabelle genau.');
+    });
+    bindAux(p);restoreFeedback();
+  }
+  function renderNumber(p) {
+    const value=read(key('answer'),'');
+    $('puzzle-content').innerHTML=baseMarkup(p)+`
+      <form class="number-entry" id="number-form" novalidate><label for="number-input">Dein Ergebnis</label>
+      <div class="entry-row"><input id="number-input" autocomplete="off" inputmode="decimal" value="${safe(value)}" placeholder="Deine Zahl"/>
+      <button class="btn btn-primary" type="submit">Antwort prüfen ✓</button></div></form>
+      <div id="feedback" class="answer-feedback" hidden aria-live="polite"></div>${answerButton(p)}`;
+    $('number-input').addEventListener('input',()=>save(key('answer'),$('number-input').value));
+    $('number-form').addEventListener('submit',e=>{
+      e.preventDefault();
+      const val=$('number-input').value.trim().replace(',','.');
+      if (!val)return flash('Trage zuerst ein Ergebnis ein.');
+      if (Number.isFinite(Number(val)) && Number(val)===Number(p.answer)) {
+        markSolved();flash('⭐ Volltreffer! Sehr gut gerechnet.',true);
+      } else flash('Noch nicht ganz. Vielleicht hilft dir der Hinweis.');
+    });
+    bindAux(p);restoreFeedback();
+  }
+  function sudokuEntry(p) {
+    const stored=read(key('grid'),p.grid);
+    return typeof stored==='string' && /^[0-9]{81}$/.test(stored) ? stored : p.grid;
+  }
+  function renderSudoku(p) {
+    const saved=sudokuEntry(p);
+    const cells=[...p.grid].map((digit,i)=>{
+      const r=Math.floor(i/9),c=i%9,given=digit!=='0';
+      const classes=[given?'given':'user-entry', [2,5].includes(c)?'thick-right':'', [2,5].includes(r)?'thick-bottom':'',c===8?'last-col':'',r===8?'last-row':''].join(' ');
+      return `<input type="text" inputmode="numeric" pattern="[1-9]" maxlength="1" data-index="${i}" aria-label="Zeile ${r+1}, Spalte ${c+1}${given?', vorgegeben':''}" class="${classes}" value="${given?digit:(saved[i]==='0'?'':saved[i])}" ${given?'readonly':''}/>`;
+    }).join('');
+    $('puzzle-content').innerHTML=baseMarkup(p)+`
+      <div class="sudoku-layout"><div class="sudoku-grid" id="sudoku-board" role="group" aria-label="Sudoku-Raster, neun mal neun Felder">${cells}</div>
+      <aside class="sudoku-help"><strong>Sudoku</strong><p>In jeder Reihe, jeder Spalte und jedem 3×3-Block kommen die Ziffern 1 bis 9 genau einmal vor.</p><p>Deine Einträge werden auf diesem Gerät gespeichert.</p><p><strong>${activeLevel==='meister'?'Schwierige Variante':'Knobler-Variante'}</strong></p></aside></div>
+      <div class="actions"><button class="btn btn-primary" id="check-sudoku" type="button">Sudoku prüfen ✓</button>
+      <button class="btn btn-secondary" id="reset-sudoku" type="button">Eingaben leeren</button></div>
+      <div id="feedback" class="answer-feedback" hidden aria-live="polite"></div>${answerButton(p)}`;
+    const inputs=[...$('sudoku-board').querySelectorAll('input')];
+    const persist=()=>save(key('grid'),inputs.map((input,i)=>p.grid[i]==='0'?(input.value||'0'):p.grid[i]).join(''));
+    inputs.forEach((input,i)=>{
+      if (p.grid[i]!=='0')return;
+      input.addEventListener('input',()=>{
+        input.value=input.value.replace(/[^1-9]/g,'').slice(-1);
+        input.classList.remove('error');persist();
+      });
+      input.addEventListener('keydown',e=>{
+        const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];
+        if (d===undefined)return;
+        e.preventDefault();
+        let j=i+d;
+        while(j>=0&&j<81){
+          if(p.grid[j]==='0'){inputs[j].focus();break;}
+          j+=d;
+        }
+      });
+    });
+    $('check-sudoku').addEventListener('click',()=>{
+      const vals=inputs.map(i=>i.value||'0');
+      const missing=vals.filter(v=>v==='0').length;
+      const wrong=vals.filter((v,i)=>v!=='0'&&v!==p.solution[i]).length;
+      inputs.forEach((input,i)=>input.classList.toggle('error',vals[i]!=='0'&&vals[i]!==p.solution[i]));
+      if (wrong)return flash(`${wrong} ${wrong===1?'Zahl stimmt':'Zahlen stimmen'} noch nicht. Die Felder sind markiert.`);
+      if (missing)return flash(`Bis hierhin alles richtig! Es fehlen noch ${missing} ${missing===1?'Feld':'Felder'}.`);
+      markSolved();flash('⭐ Perfekt! Alle 81 Felder stimmen. Meisterhaft!',true);
+    });
+    $('reset-sudoku').addEventListener('click',()=>{
+      inputs.forEach(input=>{if(!input.readOnly){input.value='';input.classList.remove('error');}});
+      persist();flash('Deine Einträge wurden geleert.');
+    });
+    bindAux(p);restoreFeedback();
+  }
+  function renderPuzzle(reset=true) {
+    if (reset)resetTemporary();
+    const p=puzzle();
+    $('week-label').textContent=`WOCHE ${String(activeWeek+1).padStart(2,'0')}`;
+    $('week-range').textContent=range(activeWeek);
+    $('puzzle-heading').textContent=activeWeek===currentWeek?'Die Mission der Woche':'Aus dem Rätsel-Archiv';
+    $('next-week-text').textContent=rawWeek>=52?'Alle 52 Rätselwochen freigeschaltet.':`Nächste neue Mission: ${new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(monday(currentWeek+1))}`;
+    document.querySelectorAll('[data-level]').forEach(btn=>{
+      const chosen=btn.dataset.level===activeLevel;
+      btn.classList.toggle('active',chosen);
+      btn.setAttribute('aria-pressed',String(chosen));
+    });
+    $('this-week-nav').classList.toggle('is-current',activeWeek===currentWeek);
+    if (p.type==='western')renderWestern(p);
+    else if (p.type==='code')renderCode(p);
+    else if (p.type==='sudoku')renderSudoku(p);
+    else if (p.type==='zahl')renderNumber(p);
+  }
+  function renderArchive() {
+    $('archive-list').innerHTML=Array.from({length:currentWeek+1},(_,i)=>currentWeek-i).map(i=>{
+      const w=WEEKS[i],count=Number(solved(i,'knobler'))+Number(solved(i,'meister'));
+      return `<button type="button" class="archive-card ${i===activeWeek?'active':''}" data-week="${i}">
+      <small>WOCHE ${String(i+1).padStart(2,'0')} · ${safe(TYPE_NAMES[w.knobler.type])}</small>
+      <strong>${safe(w.knobler.title)}</strong><em>${count===2?'★ Beide geschafft':`${count} von 2 gelöst`}</em></button>`;
+    }).join('');
+    document.querySelectorAll('[data-week]').forEach(btn=>btn.addEventListener('click',()=>{
+      activeWeek=Number(btn.dataset.week);
+      renderPuzzle();renderArchive();$('raetsel').scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  }
+  function updateProgress() {
+    let count=0;
+    for (let i=0;i<=currentWeek;i++) for (const level of Object.keys(LEVELS)) if (solved(i,level))count++;
+    $('solved-count').textContent=String(count);
+    $('progress-total').textContent=`von ${(currentWeek+1)*2} freigeschaltet`;
+    renderArchive();
+  }
+  document.querySelectorAll('[data-level]').forEach(button=>button.addEventListener('click',()=>{
+    activeLevel=button.dataset.level;
+    save('last-level',activeLevel);
+    renderPuzzle();
+  }));
+  $('this-week-nav').addEventListener('click',()=>{
+    activeWeek=currentWeek;renderPuzzle();renderArchive();$('raetsel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('archive-nav').addEventListener('click',()=>$('archive').scrollIntoView({behavior:'smooth',block:'start'}));
+  renderPuzzle();updateProgress();
+  function refreshIfNewWeek() {
+    const n=Math.max(0,Math.min(51,Math.floor((berlinTodayUTC()-START)/(7*DAY))));
+    if(n!==currentWeek)window.location.reload();
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshIfNewWeek();});
+  window.setInterval(refreshIfNewWeek,300000);
+})();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body>
+</html>
